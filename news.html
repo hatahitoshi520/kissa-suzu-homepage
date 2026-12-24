@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>東大阪市のニュース｜喫茶すず</title>
+<meta name="description" content="喫茶すず公式ホームページ。東大阪市公式サイトの新着情報を表示します。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Shippori+Mincho:wght@600;700;800&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet" />
+<style>
+  body{margin:0;background:#f4ead9;color:#33241a;font-family:"Zen Kaku Gothic New",sans-serif;line-height:1.8}
+  .wrap{max-width:760px;margin:0 auto;padding:40px 20px 64px}
+  .brand{font-family:"Shippori Mincho",serif;font-weight:700;letter-spacing:.12em}
+  h1{font-family:"Shippori Mincho",serif;font-size:2rem;margin:12px 0 4px}
+  .en{letter-spacing:.35em;font-size:.75rem;color:#9c5a1e;font-weight:700}
+  .lead{color:#6d5744}
+  ul{list-style:none;margin:28px 0 0;padding:0;border-top:1px solid #d9c39c}
+  li{border-bottom:1px solid #d9c39c}
+  li a{display:flex;gap:16px;align-items:baseline;padding:15px 4px;text-decoration:none;color:inherit}
+  .date{flex:0 0 auto;font-size:.82rem;color:#6d5744}
+  a:hover .title{color:#7e4513;text-decoration:underline}
+  .note{margin-top:22px;font-size:.88rem;color:#6d5744}
+  .back{display:inline-block;margin-top:28px;padding:10px 22px;border:1px solid #9c5a1e;border-radius:999px;color:#7e4513;text-decoration:none;font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="brand">喫茶＆スナック すず</div>
+  <p class="en">HIGASHIOSAKA NEWS</p>
+  <h1>東大阪市のニュース</h1>
+  <p class="lead">待ち時間に、地元の新着情報をどうぞ。東大阪市公式サイトの新着情報から自動で表示しています。</p>
+  <ul id="newsList"><li><a href="https://www.city.higashiosaka.lg.jp/news/0001.html"><span class="date">読み込み中</span><span class="title">取得しています…</span></a></li></ul>
+  <p class="note">出典：<a href="https://www.city.higashiosaka.lg.jp/news/0001.html" target="_blank" rel="noopener">東大阪市公式サイト 新着情報</a></p>
+  <a class="back" href="/">喫茶すず ホームページへ</a>
+</div>
+<script>
+(async()=>{
+  const list=document.getElementById('newsList');
+  try{
+    const r=await fetch('/api/news'); const data=await r.json();
+    if(!data.items||!data.items.length) throw new Error('empty');
+    list.innerHTML=data.items.map(it=>'<li><a href="'+it.url+'" target="_blank" rel="noopener"><span class="date">'+it.date+'</span><span class="title"></span></a></li>').join('');
+    [...list.querySelectorAll('.title')].forEach((el,i)=>{el.textContent=data.items[i].title;});
+  }catch(e){
+    list.innerHTML='<li><a href="https://www.city.higashiosaka.lg.jp/news/0001.html" target="_blank" rel="noopener"><span class="date">公式サイト</span><span class="title">東大阪市の新着情報を見る</span></a></li>';
+  }
+})();
+</script>
+</body>
+</html>
