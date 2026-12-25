@@ -449,6 +449,16 @@
         font-size: 1.2rem; cursor: pointer; line-height: 1;
       }
       .lb-wrap { position: relative; }
+    
+      /* ---------- higashiosaka news ---------- */
+      .news-list { list-style:none; margin:0; padding:0; border-top:1px solid var(--line); }
+      .news-list li { border-bottom:1px solid var(--line); }
+      .news-list a { display:flex; gap:16px; align-items:baseline; padding:14px 4px; text-decoration:none; }
+      .news-list a:hover .news-title { color:var(--accent-strong); text-decoration:underline; }
+      .news-date { flex:0 0 auto; font-size:.82rem; color:var(--ink-soft); letter-spacing:.04em; }
+      .news-title { line-height:1.6; }
+      .news-note { margin-top:18px; font-size:.88rem; color:var(--ink-soft); }
+      .news-note a { color:var(--accent-strong); }
     </style>
   </head>
   <body>
@@ -459,7 +469,7 @@
         <a href="#morning" class="hide-sm">朝とランチ</a>
         <a href="#menu">お品書き</a>
         <a href="#gallery" class="hide-sm">店内の様子</a>
-        <a href="#access">アクセス</a>
+        <a href="#news">東大阪ニュース</a><a href="/news.html">お知らせ・東大阪ニュース</a><a href="#access">アクセス</a>
       </nav>
     </header>
 
@@ -478,7 +488,7 @@
             <li>平日 7:00〜15:00</li>
             <li>土日祝 5:00〜15:00</li>
             <li>年中無休</li>
-            <li>モーニング 650円〜 ／ ランチ 850円〜</li>
+            <li>平日モーニング・ランチ 500円</li>
           </ul>
         </div>
         <div class="hero-cta">
@@ -589,7 +599,7 @@
         <div class="sec-head reveal">
           <p class="en">MENU</p>
           <h2>お品書き</h2>
-          <p class="lead">モーニングセットは、お好きなドリンクが1杯ついてきます。お昼はランチメニューもございます。</p>
+          <p class="lead">平日はモーニングセット・ランチ全種500円。モーニングには煮抜きとセットドリンクが付きます。土日祝は通常価格です。</p>
         </div>
 
         <figure class="menu-photo reveal">
@@ -603,27 +613,27 @@
             <span class="abc">A SET</span>
             <h3>極厚バタートーストセット</h3>
             <p>分厚く切ったトーストに、たっぷりのバター。外はさっくり、中はふんわり。</p>
-            <div class="price-row"><span class="yen">650<small>円</small></span><span class="single">セット価格 ／ 単品 550円</span></div>
+            <div class="price-row"><span class="yen">650<small>円</small></span><span class="single">平日500円 ／ 土日祝650円</span></div>
           </article>
           <article class="set-item reveal">
             <span class="rank">人気 No.2</span>
             <span class="abc">B SET</span>
             <h3>贅沢たまごのベーコントーストサンドセット</h3>
             <p>たまごとベーコンを、こんがり焼いたトーストでサンド。食べごたえのある一皿。</p>
-            <div class="price-row"><span class="yen">750<small>円</small></span><span class="single">セット価格 ／ 単品 650円</span></div>
+            <div class="price-row"><span class="yen">750<small>円</small></span><span class="single">平日500円 ／ 土日祝750円</span></div>
           </article>
           <article class="set-item reveal">
             <span class="abc">C SET</span>
             <h3>香ばしイングリッシュマフィンセット</h3>
             <p>香ばしく焼き上げたイングリッシュマフィンで、ちょっと洋風な朝ごはんを。</p>
-            <div class="price-row"><span class="yen">800<small>円</small></span><span class="single">セット価格 ／ 単品 700円</span></div>
+            <div class="price-row"><span class="yen">800<small>円</small></span><span class="single">平日500円 ／ 土日祝800円</span></div>
           </article>
           <article class="set-item reveal">
             <span class="rank">人気 No.3</span>
             <span class="abc">D SET</span>
             <h3>パリッと粗挽きホットドッグセット</h3>
             <p>パリッと弾ける粗挽きソーセージを、ふかふかのドッグパンにはさんで。</p>
-            <div class="price-row"><span class="yen">800<small>円</small></span><span class="single">セット価格 ／ 単品 700円</span></div>
+            <div class="price-row"><span class="yen">800<small>円</small></span><span class="single">平日500円 ／ 土日祝800円</span></div>
           </article>
         </div>
 
@@ -640,13 +650,13 @@
             </figure>
             <div>
               <ul class="lunch-items">
-                <li><span>そば飯</span><span class="dots"></span><b>900円</b></li>
-                <li><span>オムライス</span><span class="dots"></span><b>900円</b></li>
-                <li><span>エビピラフ</span><span class="dots"></span><b>950円</b></li>
-                <li><span>カレー</span><span class="dots"></span><b>850円</b></li>
-                <li><span>カレーピラフ</span><span class="dots"></span><b>850円</b></li>
+                <li><span>そば飯</span><span class="dots"></span><b>平日500円</b></li>
+                <li><span>オムライス</span><span class="dots"></span><b>平日500円</b></li>
+                <li><span>エビピラフ</span><span class="dots"></span><b>平日500円</b></li>
+                <li><span>カレー</span><span class="dots"></span><b>平日500円</b></li>
+                <li><span>カレーピラフ</span><span class="dots"></span><b>平日500円</b></li>
               </ul>
-              <div class="lunch-set">プレート注文 <b>＋200円</b> で、ドリンク・ランチスープのセットがつけられます。</div>
+              <div class="lunch-set">平日ランチは全種 <b>500円</b>。ドリンク・サラダ・ミニスープのセットは <b>＋300円</b>、大盛り ＋200円、サラダ追加 ＋200円です。</div>
               <p class="lunch-note">※1人ワンオーダー制です。ご了承ください。</p>
             </div>
           </div>
@@ -675,7 +685,7 @@
               <li><span>わらび餅</span><span class="dots"></span><b>500円</b></li>
               <li><span>アイス</span><span class="dots"></span><b>400円</b></li>
               <li><span>飲むわらび餅</span><span class="dots"></span><b>700円</b></li>
-              <li><span>煮抜き（ゆでたまご）</span><span class="dots"></span><b>100円</b></li>
+              <li><span>追加の煮抜き（ゆでたまご）</span><span class="dots"></span><b>100円</b></li>
             </ul>
             <p class="note">こちらのメニューは、ドリンクセットが＋100円でつけられます。わらび餅・アイスには贅沢セット（わらび餅＋400円／アイス＋300円）もございます。飲むわらび餅は いちご／ミルクティー／オレ からお選びください（ホイップのみのトッピングで、アイスはのっていません）。</p>
           </div>
@@ -753,6 +763,20 @@
     </section>
 
     <!-- ACCESS -->
+    
+    <section id="news">
+      <div class="wrap">
+        <div class="sec-head reveal">
+          <p class="en">HIGASHIOSAKA NEWS</p>
+          <h2>東大阪市のニュース</h2>
+        </div>
+        <p class="reveal">待ち時間に、地元の新着情報をどうぞ。東大阪市公式サイトの新着情報から自動で表示しています。</p>
+        <ul class="news-list reveal" id="newsList">
+          <li><a href="https://www.city.higashiosaka.lg.jp/news/0001.html" target="_blank" rel="noopener"><span class="news-date">読み込み中</span><span class="news-title">東大阪市の新着情報を取得しています…</span></a></li>
+        </ul>
+        <p class="news-note">出典：<a href="https://www.city.higashiosaka.lg.jp/news/0001.html" target="_blank" rel="noopener">東大阪市公式サイト 新着情報</a></p>
+      </div>
+    </section>
     <section id="access">
       <div class="wrap">
         <div class="sec-head reveal">
@@ -878,6 +902,24 @@
         document.getElementById('lbClose').addEventListener('click', function () { dlg.close(); });
         dlg.addEventListener('click', function (e) { if (e.target === dlg) { dlg.close(); } });
       })();
-    </script>
+    
+    // 東大阪市ニュース
+    (async () => {
+      const list = document.getElementById('newsList');
+      if (!list) return;
+      try {
+        const r = await fetch('/api/news');
+        const data = await r.json();
+        if (!data.items || !data.items.length) throw new Error('empty');
+        list.innerHTML = data.items.map(it =>
+          '<li><a href="' + it.url + '" target="_blank" rel="noopener">' +
+          '<span class="news-date">' + it.date + '</span>' +
+          '<span class="news-title"></span></a></li>').join('');
+        [...list.querySelectorAll('.news-title')].forEach((el,i)=>{ el.textContent = data.items[i].title; });
+      } catch(e) {
+        list.innerHTML = '<li><a href="https://www.city.higashiosaka.lg.jp/news/0001.html" target="_blank" rel="noopener"><span class="news-date">公式サイト</span><span class="news-title">東大阪市の新着情報を見る</span></a></li>';
+      }
+    })();
+</script>
   </body>
 </html>
