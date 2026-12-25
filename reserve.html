@@ -18,6 +18,8 @@ a{color:#8a3324}</style></head><body><main>
 <option value="豆">コーヒー豆の予約購入</option><option value="プレートチケット">プレートチケットの予約購入</option>
 <option value="テイクアウト">テイクアウト予約</option></select>
 <label>内容</label><select id="item"></select>
+<label id="drinklabel" style="display:none">セットドリンク</label>
+<select id="drink" style="display:none"><option>コーヒー（ホット）</option><option>コーヒー（アイス）</option><option>紅茶（ホット）</option><option>紅茶（アイス）</option><option>カフェオレ（ホット）</option><option>カフェオレ（アイス）</option><option>ミルメーク</option><option>コーラ</option><option>オレンジジュース</option><option>ドリンクなし</option></select>
 <label>数量</label><input id="qty" type="number" min="1" max="50" value="1" required>
 <label id="optlabel">豆の挽き方</label><select id="option"><option>豆のまま</option><option>挽いてください</option></select>
 <label>お名前</label><input id="name" required autocomplete="name">
@@ -33,9 +35,11 @@ const items={"豆":["焼き立てブレンド 100g（800円）","焼き立てブ
 const type=document.getElementById('type'),item=document.getElementById('item'),opt=document.getElementById('option'),ol=document.getElementById('optlabel');
 function sync(){item.innerHTML=items[type.value].map(x=>`<option>${x}</option>`).join('');
  const bean=type.value==="豆";opt.style.display=bean?"":"none";ol.style.display=bean?"":"none";}
-type.onchange=sync;sync();
+function syncDrink(){const show=type.value==="テイクアウト"&&/セット|そば飯|オムライス|エビピラフ|カレー/.test(item.value);
+ drink.style.display=show?"":"none";drinklabel.style.display=show?"":"none";}
+type.onchange=()=>{sync();syncDrink();};item.onchange=syncDrink;sync();syncDrink();
 document.getElementById('f').onsubmit=async e=>{e.preventDefault();
- const body={type:type.value,item:item.value,qty:qty.value,option:opt.value,name:name.value,phone:phone.value,pickup:pickup.value,note:note.value};
+ const body={type:type.value,item:item.value,qty:qty.value,option:(type.value==='豆'?opt.value:(drink.style.display!=='none'?'セットドリンク：'+drink.value:'')),name:name.value,phone:phone.value,pickup:pickup.value,note:note.value};
  const r=await fetch('/api/reserve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
  const j=await r.json();const d=document.getElementById('done');d.style.display='block';
  d.innerHTML=j.ok?`<h2>予約を受け付けました</h2><p>受付番号：<b>${j.code}</b></p>${j.bean_orders?`<p>豆のご注文は今回で${j.bean_orders}回目です。ありがとうございます。</p>`:''}<p>店頭でお名前と受付番号をお伝えください。</p>`:`<p>${j.error||'送信できませんでした。もう一度お試しください。'}</p>`;
