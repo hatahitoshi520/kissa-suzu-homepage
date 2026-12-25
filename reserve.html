@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>予約｜喫茶すず</title><style>
+body{font-family:"Hiragino Mincho ProN",serif;background:#f7efe0;color:#3b2a1c;margin:0;padding:24px 16px 48px}
+main{max-width:640px;margin:auto}h1{color:#8a3324;font-size:1.7rem}.sub{color:#6b5540}
+.card{background:#fffaf0;border:1px solid #d8c3a5;border-radius:14px;padding:18px;margin:16px 0}
+label{display:block;margin:14px 0 6px;font-weight:bold}input,select,textarea{width:100%;box-sizing:border-box;padding:12px;border:1px solid #c9ae87;border-radius:8px;font-size:16px;background:#fff}
+button{width:100%;padding:15px;margin-top:20px;background:#8a3324;color:#fff;border:0;border-radius:10px;font-size:17px}
+.price{color:#8a3324;font-weight:bold}.note{font-size:.9rem;color:#6b5540}#done{display:none;background:#eef6e8;border-color:#9db98a}
+a{color:#8a3324}</style></head><body><main>
+<p><a href="/">← 喫茶すずトップへ</a></p><h1>予約・お取り置き</h1>
+<p class="sub">お支払いは店頭でお願いします。受付番号が出たら予約完了です。</p>
+<div class="card"><h2>メニュー</h2>
+<p>☕ コーヒー豆（100g）<span class="price">焼き立てブレンド 800円／アイスブレンド 1,000円</span><br><span class="note">豆のまま・挽き、どちらも選べます。リピート購入は記録が残るので、次回も同じ内容でご用意しやすくなります。</span></p>
+<p>🎫 プレートチケット <span class="price">500円／枚</span></p>
+<p>🎫 500円チケット <span class="price">500円／枚</span></p>
+<p>🥡 テイクアウト予約 <span class="price">モーニング・ランチ・ドリンク</span></p></div>
+<form class="card" id="f">
+<label>種類</label><select id="type" required>
+<option value="豆">コーヒー豆の予約購入</option><option value="プレートチケット">プレートチケットの予約購入</option>
+<option value="500円チケット">500円チケットの予約購入</option><option value="テイクアウト">テイクアウト予約</option></select>
+<label>内容</label><select id="item"></select>
+<label>数量</label><input id="qty" type="number" min="1" max="50" value="1" required>
+<label id="optlabel">豆の挽き方</label><select id="option"><option>豆のまま</option><option>挽いてください</option></select>
+<label>お名前</label><input id="name" required autocomplete="name">
+<label>電話番号</label><input id="phone" required inputmode="tel" autocomplete="tel" placeholder="090-0000-0000">
+<label>受け取り希望日時</label><input id="pickup" type="datetime-local" required>
+<label>備考</label><textarea id="note" rows="3" placeholder="テイクアウトの内容など"></textarea>
+<button>予約する</button><p class="note">送信後、受付番号を表示します。店頭でお名前と受付番号をお伝えください。</p></form>
+<div class="card" id="done"></div></main>
+<script>
+const items={"豆":["焼き立てブレンド 100g（800円）","アイスブレンド 100g（1,000円）"],
+"プレートチケット":["プレートチケット（500円）"],"500円チケット":["500円チケット（500円）"],
+"テイクアウト":["モーニングセット","ランチプレート","ドリンク","その他（備考に記入）"]};
+const type=document.getElementById('type'),item=document.getElementById('item'),opt=document.getElementById('option'),ol=document.getElementById('optlabel');
+function sync(){item.innerHTML=items[type.value].map(x=>`<option>${x}</option>`).join('');
+ const bean=type.value==="豆";opt.style.display=bean?"":"none";ol.style.display=bean?"":"none";}
+type.onchange=sync;sync();
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();
+ const body={type:type.value,item:item.value,qty:qty.value,option:opt.value,name:name.value,phone:phone.value,pickup:pickup.value,note:note.value};
+ const r=await fetch('/api/reserve',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const j=await r.json();const d=document.getElementById('done');d.style.display='block';
+ d.innerHTML=j.ok?`<h2>予約を受け付けました</h2><p>受付番号：<b>${j.code}</b></p>${j.bean_orders?`<p>豆のご注文は今回で${j.bean_orders}回目です。ありがとうございます。</p>`:''}<p>店頭でお名前と受付番号をお伝えください。</p>`:`<p>${j.error||'送信できませんでした。もう一度お試しください。'}</p>`;
+ d.scrollIntoView({behavior:'smooth'});};
+</script></body></html>
