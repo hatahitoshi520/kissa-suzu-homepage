@@ -1,0 +1,25 @@
+<!DOCTYPE html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ネット購入｜喫茶すず</title><style>
+body{font-family:"Hiragino Mincho ProN",serif;background:#f7efe0;color:#3b2a1c;margin:0;padding:24px 16px 48px}
+main{max-width:640px;margin:auto}h1{color:#8a3324}.card{background:#fffaf0;border:1px solid #d8c3a5;border-radius:14px;padding:18px;margin:14px 0}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.price{color:#8a3324;font-weight:bold}
+input{width:70px;padding:10px;border:1px solid #c9ae87;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;background:#8a3324;color:#fff;border:0;border-radius:10px;font-size:17px;margin-top:16px}
+a{color:#8a3324}.note{color:#6b5540;font-size:.92rem}</style></head><body><main>
+<p><a href="/">← トップへ</a>　<a href="/reserve.html">予約・お取り置き</a></p>
+<h1>ネット購入</h1><p class="note">カード決済後、店頭でお渡しします。豆のリピート記録は予約フォームでも残せます。</p>
+<div id="list"></div>
+<div class="card"><div class="row"><b>合計</b><b id="total">0円</b></div>
+<button id="buy">ネットで購入する</button><p class="note" id="msg"></p></div></main>
+<script>
+const products=[["bean-blend","焼き立てブレンド 100g",800],["bean-ice","アイスブレンド 100g",1000],
+["plate-ticket","プレートチケット",500],["ticket500","500円チケット",500]];
+list.innerHTML=products.map(([id,n,p])=>`<div class="card row"><div><b>${n}</b><br><span class="price">${p}円</span></div>
+<label>数量 <input type="number" min="0" max="50" value="0" data-id="${id}" data-p="${p}"></label></div>`).join('');
+function calc(){let t=0;document.querySelectorAll('input').forEach(i=>t+=i.value*i.dataset.p);total.textContent=t.toLocaleString()+'円';}
+document.querySelectorAll('input').forEach(i=>i.oninput=calc);
+buy.onclick=async()=>{const items=[...document.querySelectorAll('input')].filter(i=>i.value>0).map(i=>({id:i.dataset.id,qty:i.value}));
+ if(!items.length){msg.textContent='数量を選んでください。';return;}
+ const r=await fetch('/api/checkout',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({items})});
+ const j=await r.json(); if(j.url)location.href=j.url; else msg.textContent=j.error||'購入できませんでした。';};
+</script></body></html>
