@@ -10,14 +10,13 @@ a{color:#8a3324}</style></head><body><main>
 <p><a href="/">← 喫茶すずトップへ</a></p><h1>予約・お取り置き</h1>
 <p class="sub">お支払いは店頭でお願いします。受付番号が出たら予約完了です。</p>
 <div class="card"><h2>メニュー</h2>
-<p>☕ コーヒー豆（100g）<span class="price">焼き立てブレンド 800円／アイスブレンド 1,000円</span><br><span class="note">豆のまま・挽き、どちらも選べます。リピート購入は記録が残るので、次回も同じ内容でご用意しやすくなります。</span></p>
-<p>🎫 プレートチケット <span class="price">500円／枚</span></p>
-<p>🎫 500円チケット <span class="price">500円／枚</span></p>
-<p>🥡 テイクアウト予約 <span class="price">モーニング・ランチ・ドリンク</span></p></div>
+<p>☕ コーヒー豆 <span class="price">焼き立てブレンド 100g 800円・150g 1,200円・300g 2,400円／アイスブレンド 100g 1,000円・150g 1,500円・300g 3,000円</span><br><span class="note">豆のまま・挽き、どちらも選べます。リピート購入は記録が残るので、次回も同じ内容でご用意しやすくなります。</span></p>
+<p>🎫 プレートチケット（500円チケット） <span class="price">11枚綴り 5,000円</span></p>
+<p>🥡 テイクアウト予約 <span class="price">メニューから選べます。ランチプレートセットはスープなし（ドリンク・サラダ付き）です。</span></p></div>
 <form class="card" id="f">
 <label>種類</label><select id="type" required>
 <option value="豆">コーヒー豆の予約購入</option><option value="プレートチケット">プレートチケットの予約購入</option>
-<option value="500円チケット">500円チケットの予約購入</option><option value="テイクアウト">テイクアウト予約</option></select>
+<option value="テイクアウト">テイクアウト予約</option></select>
 <label>内容</label><select id="item"></select>
 <label>数量</label><input id="qty" type="number" min="1" max="50" value="1" required>
 <label id="optlabel">豆の挽き方</label><select id="option"><option>豆のまま</option><option>挽いてください</option></select>
@@ -28,9 +27,9 @@ a{color:#8a3324}</style></head><body><main>
 <button>予約する</button><p class="note">送信後、受付番号を表示します。店頭でお名前と受付番号をお伝えください。</p></form>
 <div class="card" id="done"></div></main>
 <script>
-const items={"豆":["焼き立てブレンド 100g（800円）","アイスブレンド 100g（1,000円）"],
-"プレートチケット":["プレートチケット（500円）"],"500円チケット":["500円チケット（500円）"],
-"テイクアウト":["モーニングセット","ランチプレート","ドリンク","その他（備考に記入）"]};
+const items={"豆":["焼き立てブレンド 100g（800円）","焼き立てブレンド 150g（1,200円）","焼き立てブレンド 300g（2,400円）","アイスブレンド 100g（1,000円）","アイスブレンド 150g（1,500円）","アイスブレンド 300g（3,000円）"],
+"プレートチケット":["プレートチケット 11枚綴り（5,000円）"],
+"テイクアウト":["トーストセット","トーストサンドセット","ホットドッグセット","イングリッシュマフィンセット","そば飯","オムライス","エビピラフ","カレー","カレーピラフ","ランチプレートセット（ドリンク・サラダ付き／スープなし）","ピザトースト","フレンチトースト","たまごサンド","コーヒー","紅茶","カフェオレ","ミルメーク","コーラ","オレンジジュース","その他（備考に記入）"]};
 const type=document.getElementById('type'),item=document.getElementById('item'),opt=document.getElementById('option'),ol=document.getElementById('optlabel');
 function sync(){item.innerHTML=items[type.value].map(x=>`<option>${x}</option>`).join('');
  const bean=type.value==="豆";opt.style.display=bean?"":"none";ol.style.display=bean?"":"none";}

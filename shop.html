@@ -12,8 +12,9 @@ a{color:#8a3324}.note{color:#6b5540;font-size:.92rem}</style></head><body><main>
 <div class="card"><div class="row"><b>合計</b><b id="total">0円</b></div>
 <button id="buy">ネットで購入する</button><p class="note" id="msg"></p></div></main>
 <script>
-const products=[["bean-blend","焼き立てブレンド 100g",800],["bean-ice","アイスブレンド 100g",1000],
-["plate-ticket","プレートチケット",500],["ticket500","500円チケット",500]];
+const products=[["bean-blend-100","焼き立てブレンド 100g",800],["bean-blend-150","焼き立てブレンド 150g",1200],["bean-blend-300","焼き立てブレンド 300g",2400],
+["bean-ice-100","アイスブレンド 100g",1000],["bean-ice-150","アイスブレンド 150g",1500],["bean-ice-300","アイスブレンド 300g",3000],
+["plate-ticket","プレートチケット 11枚綴り",5000]];
 list.innerHTML=products.map(([id,n,p])=>`<div class="card row"><div><b>${n}</b><br><span class="price">${p}円</span></div>
 <label>数量 <input type="number" min="0" max="50" value="0" data-id="${id}" data-p="${p}"></label></div>`).join('');
 function calc(){let t=0;document.querySelectorAll('input').forEach(i=>t+=i.value*i.dataset.p);total.textContent=t.toLocaleString()+'円';}
