@@ -1,5 +1,6 @@
-const PRICES={"bean-blend":{name:"焼き立てブレンド 100g",amount:800},"bean-ice":{name:"アイスブレンド 100g",amount:1000},
-"plate-ticket":{name:"プレートチケット",amount:500},"ticket500":{name:"500円チケット",amount:500}};
+const PRICES={"bean-blend-100":{name:"焼き立てブレンド 100g",amount:800},"bean-blend-150":{name:"焼き立てブレンド 150g",amount:1200},"bean-blend-300":{name:"焼き立てブレンド 300g",amount:2400},
+"bean-ice-100":{name:"アイスブレンド 100g",amount:1000},"bean-ice-150":{name:"アイスブレンド 150g",amount:1500},"bean-ice-300":{name:"アイスブレンド 300g",amount:3000},
+"plate-ticket":{name:"プレートチケット 11枚綴り",amount:5000}};
 module.exports=async(req,res)=>{
  if(req.method!=="POST"){res.status(405).json({error:"method"});return;}
  const key=process.env.STRIPE_SECRET_KEY;
